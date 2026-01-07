@@ -99,7 +99,7 @@ void CarouselWidget::UpdateChangeBtns()
     }
     hLayout->addStretch();
     hLayout->setSpacing(10);
-    hLayout->setMargin(0);
+    hLayout->setContentsMargins(0, 0, 0, 0);
 
     connect(changeButtonGroup, SIGNAL(buttonClicked(int)), this, SLOT(OnImageSwitchButtonClicked(int)));
 

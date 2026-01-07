@@ -27,7 +27,12 @@ public:
     bool m_isTrueEnter = false;
 
 protected:
+    // 兼容Qt 5和Qt 6，Qt 6中enterEvent参数类型为QEnterEvent*
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    void enterEvent(QEnterEvent *e) override; // 鼠标移入事件
+#else
     void enterEvent(QEvent *e) override; // 鼠标移入事件
+#endif
     void leaveEvent(QEvent *e) override; // 鼠标移出事件
 
 private:
@@ -57,7 +62,12 @@ signals:
     void switchStateChanged(bool checked);
 
 protected:
+    // 兼容Qt 5和Qt 6，Qt 6中enterEvent参数类型为QEnterEvent*
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    void enterEvent(QEnterEvent *e);
+#else
     void enterEvent(QEvent *e);
+#endif
     void leaveEvent(QEvent *e);
     bool eventFilter(QObject *obj, QEvent *event); // 事件过滤器
 

@@ -53,14 +53,14 @@ CustomControl::CustomControl(QWidget *parent)
     pLayoutContent->addWidget(m_pStackedWidget);
     pLayoutContent->addStretch();
     pLayoutContent->setSpacing(0);
-    pLayoutContent->setMargin(0);
+    pLayoutContent->setContentsMargins(0, 0, 0, 0);
 
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
     pLayoutMain->addLayout(pLayoutContent);
     pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 
     // 信号槽连接
     connect(m_pListView, &QListView::clicked, [=](const QModelIndex &index) {

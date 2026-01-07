@@ -27,7 +27,7 @@ ControlWidget::ControlWidget(QWidget *parent) : QWidget(parent)
     pLayoutLab->addWidget(m_pLabIcon);
     pLayoutLab->addStretch();
     pLayoutLab->setSpacing(0);
-    pLayoutLab->setMargin(0);
+    pLayoutLab->setContentsMargins(0, 0, 0, 0);
 
     // 图标按钮
     m_pBtnIcon = new MyIconBtn;
@@ -113,7 +113,7 @@ ControlWidget::ControlWidget(QWidget *parent) : QWidget(parent)
     pLayoutEdit->addWidget(m_pEditAccount, 0, 0);
     pLayoutEdit->addWidget(m_pEditPasswd, 1, 0);
     pLayoutEdit->setSpacing(8);
-    pLayoutEdit->setMargin(10);
+    pLayoutEdit->setContentsMargins(10, 10, 10, 10);
 
     // 勾选框
     m_pCheckBox = new QCheckBox(this);
@@ -125,7 +125,7 @@ ControlWidget::ControlWidget(QWidget *parent) : QWidget(parent)
     QGridLayout *pLayoutCheck = new QGridLayout(m_pGroupCheck);
     pLayoutCheck->addWidget(m_pCheckBox, 0, 0);
     pLayoutCheck->setSpacing(8);
-    pLayoutCheck->setMargin(10);
+    pLayoutCheck->setContentsMargins(10, 10, 10, 10);
 
     // 初始化滑动条
     m_pSlider = new QSlider;
@@ -175,7 +175,7 @@ ControlWidget::ControlWidget(QWidget *parent) : QWidget(parent)
     pLayoutSlider->addStretch();
     pLayoutSlider->setAlignment(Qt::AlignHCenter);
     pLayoutSlider->setSpacing(0);
-    pLayoutSlider->setMargin(0);
+    pLayoutSlider->setContentsMargins(0, 0, 0, 0);
 
     // 初始化滚动条
     m_pScrollBar = new QScrollBar;
@@ -199,7 +199,7 @@ ControlWidget::ControlWidget(QWidget *parent) : QWidget(parent)
     pLayoutBack->addWidget(m_pGroupSlider);
     pLayoutBack->addStretch();
     pLayoutBack->setSpacing(24);
-    pLayoutBack->setMargin(25);
+    pLayoutBack->setContentsMargins(25, 25, 25, 25);
 
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
@@ -212,7 +212,7 @@ ControlWidget::ControlWidget(QWidget *parent) : QWidget(parent)
     m_pScrollArea->setWidget(m_pWidgetBack); // 设置滚动部件
     pLayoutMain->addWidget(m_pScrollArea); // 添加QScrollArea布局
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 
     // 语言
     connect(m_pBtnShortCut, &QPushButton::clicked, [=]{

@@ -37,7 +37,7 @@ WifiListWidget::WifiListWidget(QWidget *parent)
     pLayoutBtn->addWidget(m_pBtnAdd);
     pLayoutBtn->addStretch();
     pLayoutBtn->setSpacing(0);
-    pLayoutBtn->setMargin(0);
+    pLayoutBtn->setContentsMargins(0, 0, 0, 0);
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
     pLayoutMain->addWidget(m_pMyTableView);
@@ -45,7 +45,7 @@ WifiListWidget::WifiListWidget(QWidget *parent)
     pLayoutMain->addLayout(pLayoutBtn);
     pLayoutMain->addSpacing(10);
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 
     // 1. 查找出已连接wifi的名称
     QString strCmdCon = AppCommon::Get().ExecuteCmd("netsh wlan show interface");

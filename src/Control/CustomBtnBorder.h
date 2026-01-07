@@ -5,6 +5,7 @@
 #include <QPushButton>
 #include <QPainter>
 #include <QPaintDevice>
+#include <QPainterPath>
 
 class CustomBtnBorder : public QPushButton
 {

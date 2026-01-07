@@ -1,5 +1,10 @@
 #include "CustomBtnCombox.h"
 
+// 兼容Qt 5和Qt 6，Qt 6中需要包含QEnterEvent头文件
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QEnterEvent>
+#endif
+
 CustomBtnCombox::CustomBtnCombox(QString color, QWidget *parent)
 {
     Q_UNUSED(color);
@@ -26,7 +31,7 @@ CustomBtnCombox::CustomBtnCombox(QString color, QWidget *parent)
     pLayoutMain->addWidget(pLabIcon2);
     pLayoutMain->addWidget(m_pLabSpace);
     pLayoutMain->addSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0,0,0,0);
 
     // 最初的样式
     this->setStyleSheet(QString("QPushButton{background:%1;border:none;}"
@@ -38,6 +43,15 @@ CustomBtnCombox::CustomBtnCombox(QString color, QWidget *parent)
 }
 
 // 鼠标移入事件
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+void CustomBtnCombox::enterEvent(QEnterEvent *e)
+{
+    Q_UNUSED(e);
+
+    if(m_isFold)
+        this->setStyleSheet(STYLE_HOVER);
+}
+#else
 void CustomBtnCombox::enterEvent(QEvent *e)
 {
     Q_UNUSED(e);
@@ -45,6 +59,7 @@ void CustomBtnCombox::enterEvent(QEvent *e)
     if(m_isFold)
         this->setStyleSheet(STYLE_HOVER);
 }
+#endif
 
 // 鼠标移出事件
 void CustomBtnCombox::leaveEvent(QEvent *e)
@@ -110,7 +125,7 @@ CustomBtnComboxSw::CustomBtnComboxSw(QWidget *parent) : QPushButton(parent)
     pLayoutMain->addStretch();
     pLayoutMain->addWidget(m_pSwitchBtn);
     pLayoutMain->addSpacing(4);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0,0,0,0);
 
     // 最初的样式
     this->setStyleSheet("QPushButton{background:rgba(20,45,86,0.5);border:none;}"
@@ -156,12 +171,21 @@ void CustomBtnComboxSw::setTipShow(bool isShow)
     pLabTip->setVisible(isShow);
 }
 
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+void CustomBtnComboxSw::enterEvent(QEnterEvent *e){
+    Q_UNUSED(e);
+
+    if(m_isFold)
+        this->setStyleSheet(STYLE_HOVER);
+}
+#else
 void CustomBtnComboxSw::enterEvent(QEvent *e){
     Q_UNUSED(e);
 
     if(m_isFold)
         this->setStyleSheet(STYLE_HOVER);
 }
+#endif
 
 void CustomBtnComboxSw::leaveEvent(QEvent *e){
     Q_UNUSED(e);

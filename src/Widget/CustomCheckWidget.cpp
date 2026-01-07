@@ -28,7 +28,7 @@ CustomCheckWidget::CustomCheckWidget(QWidget *parent) : QWidget(parent)
     pLayoutCheck->addStretch();
     pLayoutCheck->addWidget(m_pCheckBox2);
     pLayoutCheck->addStretch();
-    pLayoutCheck->setMargin(0);
+    pLayoutCheck->setContentsMargins(0, 0, 0, 0);
 
     // 单选框
     m_pRadioBtn1 = new QRadioButton;
@@ -61,7 +61,7 @@ CustomCheckWidget::CustomCheckWidget(QWidget *parent) : QWidget(parent)
     pLayoutRadioBtn->addWidget(m_pRadioBtn4);
     pLayoutRadioBtn->addStretch();
     pLayoutRadioBtn->setSpacing(0);
-    pLayoutRadioBtn->setMargin(0);
+    pLayoutRadioBtn->setContentsMargins(0, 0, 0, 0);
 
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
@@ -73,5 +73,5 @@ CustomCheckWidget::CustomCheckWidget(QWidget *parent) : QWidget(parent)
 //    pLayoutMain->addWidget(m_pGroupEye, 0, Qt::AlignHCenter);
 //    pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 }

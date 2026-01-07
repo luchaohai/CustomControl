@@ -120,7 +120,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     pLayoutLogo->addWidget(m_pBtnSet);
     pLayoutLogo->addWidget(m_pBtnHomePage);
     pLayoutLogo->addSpacing(12);
-    pLayoutLogo->setMargin(0);
+    pLayoutLogo->setContentsMargins(0, 0, 0, 0);
     pLayoutLogo->setSpacing(9);
     // 服务按钮布局
     QGridLayout *pLayoutGrid = new QGridLayout;
@@ -140,7 +140,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     pLayoutMin->addStretch(2);
     pLayoutMin->addWidget(m_pBtnLogout);
     pLayoutMin->addStretch(1);
-    pLayoutMin->setMargin(0);
+    pLayoutMin->setContentsMargins(0, 0, 0, 0);
     pLayoutMin->setSpacing(0);
     // 左侧布局
     QVBoxLayout *pLayoutLeft = new QVBoxLayout(m_pWidgetLeft);
@@ -154,7 +154,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     pLayoutLeft->addLayout(pLayoutMin);
     pLayoutLeft->addSpacing(3);
     pLayoutLeft->setSpacing(0);
-    pLayoutLeft->setMargin(0);
+    pLayoutLeft->setContentsMargins(0, 0, 0, 0);
 
     // 按钮布局
     QHBoxLayout *pLayoutBtn = new QHBoxLayout;
@@ -167,7 +167,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     pLayoutBtn->addSpacing(40);
     pLayoutBtn->addWidget(m_pBtnStack4);
     pLayoutBtn->addStretch();
-    pLayoutBtn->setMargin(0);
+    pLayoutBtn->setContentsMargins(0, 0, 0, 0);
     pLayoutBtn->setSpacing(0);
     // 右侧布局
     QVBoxLayout *pLayoutRight = new QVBoxLayout(m_pWidgetRight);
@@ -177,7 +177,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     pLayoutRight->addWidget(m_pStackedWidget);
     pLayoutRight->addSpacing(2);
     pLayoutRight->setSpacing(0);
-    pLayoutRight->setMargin(0);
+    pLayoutRight->setContentsMargins(0, 0, 0, 0);
 
     // 背景界面布局
     QHBoxLayout *pLayoutBack = new QHBoxLayout(m_pBackWidget);
@@ -187,7 +187,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     pLayoutBack->addWidget(m_pWidgetRight);
     pLayoutBack->addSpacing(3);
     pLayoutBack->setSpacing(0);
-    pLayoutBack->setMargin(0);
+    pLayoutBack->setContentsMargins(0, 0, 0, 0);
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
     pLayoutMain->addWidget(m_pBackWidget);
@@ -200,7 +200,7 @@ PeachWidget::PeachWidget(QWidget *parent) : QWidget(parent)
     shadow->setColor(QColor("#444444"));
     shadow->setBlurRadius(16);
     m_pBackWidget->setGraphicsEffect(shadow);
-    pLayoutBack->setMargin(12);
+    pLayoutBack->setContentsMargins(12, 12, 12, 12);
 
     // 分屏界面
     m_pSplitScreenWidget = new SplitScreenWidget(this);

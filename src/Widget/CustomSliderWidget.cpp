@@ -38,7 +38,7 @@ CustomSliderWidget::CustomSliderWidget(QWidget *parent) : QWidget(parent)
     pLayoutSlider->addStretch();
     pLayoutSlider->setAlignment(Qt::AlignHCenter);
     pLayoutSlider->setSpacing(0);
-    pLayoutSlider->setMargin(0);
+    pLayoutSlider->setContentsMargins(0, 0, 0, 0);
 
     // 初始化进度条
     m_pProg = new QProgressBar;
@@ -68,7 +68,7 @@ CustomSliderWidget::CustomSliderWidget(QWidget *parent) : QWidget(parent)
     pLayoutProg->addStretch();
     pLayoutProg->setAlignment(Qt::AlignHCenter);
     pLayoutProg->setSpacing(0);
-    pLayoutProg->setMargin(0);
+    pLayoutProg->setContentsMargins(0, 0, 0, 0);
 
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
@@ -78,5 +78,5 @@ CustomSliderWidget::CustomSliderWidget(QWidget *parent) : QWidget(parent)
     pLayoutMain->addWidget(m_pGroupProg, 0, Qt::AlignHCenter);
     pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 }

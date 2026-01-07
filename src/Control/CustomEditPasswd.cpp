@@ -5,8 +5,14 @@ CustomEditPasswd::CustomEditPasswd(QWidget *parent) : QLineEdit(parent)
     // 默认为密码模式
     this->setEchoMode(QLineEdit::Password);
 
+    // 兼容Qt 5和Qt 6
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    QRegularExpression regx("[0-9]+$"); // 限制只能输入数字
+    QValidator *validator = new QRegularExpressionValidator(regx, this);
+#else
     QRegExp regx("[0-9]+$"); // 限制只能输入数字
     QValidator *validator = new QRegExpValidator(regx, this);
+#endif
     this->setValidator(validator);
     this->setMaxLength(8); // 限制只能输入8位
 

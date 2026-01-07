@@ -27,7 +27,7 @@ CustomEidtWidget::CustomEidtWidget(QWidget *parent) : QWidget(parent)
     pLayoutNormal->addWidget(m_pEditNormal1, 0, 0);
     pLayoutNormal->addWidget(m_pEditNormal2, 1, 0);
     pLayoutNormal->setSpacing(8);
-    pLayoutNormal->setMargin(10);
+    pLayoutNormal->setContentsMargins(10, 10, 10, 10);
 
     // 账号编辑框
     m_pEditAccount = new CustomEditIcon;
@@ -53,7 +53,7 @@ CustomEidtWidget::CustomEidtWidget(QWidget *parent) : QWidget(parent)
     pLayoutLogin->addWidget(m_pEditAccount, 0, 0);
     pLayoutLogin->addWidget(m_pEditPasswd, 1, 0);
     pLayoutLogin->setSpacing(8);
-    pLayoutLogin->setMargin(10);
+    pLayoutLogin->setContentsMargins(10, 10, 10, 10);
 
     // 自定义密码编辑框
     m_pEditPasswdEye = new CustomEditPasswd;
@@ -67,7 +67,7 @@ CustomEidtWidget::CustomEidtWidget(QWidget *parent) : QWidget(parent)
     QGridLayout *pLayoutEye = new QGridLayout(m_pGroupEye);
     pLayoutEye->addWidget(m_pEditPasswdEye);
     pLayoutEye->setSpacing(8);
-    pLayoutEye->setMargin(10);
+    pLayoutEye->setContentsMargins(10, 10, 10, 10);
 
     // 主布局
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
@@ -79,5 +79,5 @@ CustomEidtWidget::CustomEidtWidget(QWidget *parent) : QWidget(parent)
     pLayoutMain->addWidget(m_pGroupEye, 0, Qt::AlignHCenter);
     pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 }

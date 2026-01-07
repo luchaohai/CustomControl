@@ -34,7 +34,12 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *event); // 绘图事件
+    // 兼容Qt 5和Qt 6，Qt 6中enterEvent参数类型为QEnterEvent*
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    void enterEvent(QEnterEvent *event); // 鼠标移入事件
+#else
     void enterEvent(QEvent *event); // 鼠标移入事件
+#endif
     void leaveEvent(QEvent *event); // 鼠标移出事件
     void mousePressEvent(QMouseEvent *event); // 鼠标点击事件
 

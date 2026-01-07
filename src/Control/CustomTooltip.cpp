@@ -23,7 +23,7 @@ void CustomTooltip::SetToolTip(const QString &text, QPoint point)
 
     // 根据文本内容，自适应宽高
     QFontMetrics fm1(font());
-    this->setFixedSize(fm1.width(text) + 20, 24);
+    this->setFixedSize(fm1.horizontalAdvance(text) + 20, 24);
 
     this->setText(text);
     this->move(point);
@@ -48,7 +48,7 @@ int CustomTooltip::getWidth(QString text)
 {
     // 根据文本内容，自适应宽高
     QFontMetrics fm1(font());
-    this->setFixedSize(fm1.width(text) + 20, 24);
+    this->setFixedSize(fm1.horizontalAdvance(text) + 20, 24);
 
     return this->width();
 }

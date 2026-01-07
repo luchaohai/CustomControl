@@ -2,14 +2,18 @@
 #define CUSTOMEDITPASSWD_H
 
 #include <QWidget>
-#include <QWidget>
 #include <QPushButton>
 #include <QLineEdit>
-#include <QRegExpValidator>
-#include <QValidator>
-#include <QRegExp>
 #include <QHBoxLayout>
 #include <QEvent>
+
+// 兼容Qt 5和Qt 6
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QRegularExpressionValidator>
+#else
+#include <QRegExpValidator>
+#include <QRegExp>
+#endif
 #include "src/Util/def.h"
 
 class CustomEditPasswd : public QLineEdit

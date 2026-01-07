@@ -36,7 +36,7 @@ FlatUiWidget::FlatUiWidget(QWidget *parent) : QWidget(parent)
     pLayoutBtn->addWidget(m_pBtn4);
     pLayoutBtn->addStretch();
     pLayoutBtn->setSpacing(0);
-    pLayoutBtn->setMargin(0);
+    pLayoutBtn->setContentsMargins(0, 0, 0, 0);
 
     // 编辑框
     m_pEdit1 = new QLineEdit;
@@ -66,7 +66,7 @@ FlatUiWidget::FlatUiWidget(QWidget *parent) : QWidget(parent)
     pLayoutEdit->addWidget(m_pEdit4);
     pLayoutEdit->addStretch();
     pLayoutEdit->setSpacing(0);
-    pLayoutEdit->setMargin(0);
+    pLayoutEdit->setContentsMargins(0, 0, 0, 0);
 
     // 勾选框
     m_pCheckBox1 = new QCheckBox(this);
@@ -88,7 +88,7 @@ FlatUiWidget::FlatUiWidget(QWidget *parent) : QWidget(parent)
     pLayoutCheckBox->addWidget(m_pCheckBox4);
     pLayoutCheckBox->addStretch();
     pLayoutCheckBox->setSpacing(0);
-    pLayoutCheckBox->setMargin(0);
+    pLayoutCheckBox->setContentsMargins(0, 0, 0, 0);
 
     // 单选框
     m_pRadioBtn1 = new QRadioButton;
@@ -115,7 +115,7 @@ FlatUiWidget::FlatUiWidget(QWidget *parent) : QWidget(parent)
     pLayoutRadioBtn->addWidget(m_pRadioBtn4);
     pLayoutRadioBtn->addStretch();
     pLayoutRadioBtn->setSpacing(0);
-    pLayoutRadioBtn->setMargin(0);
+    pLayoutRadioBtn->setContentsMargins(0, 0, 0, 0);
 
     // 初始化进度条1
     m_pProBar1 = new QProgressBar;
@@ -165,7 +165,7 @@ FlatUiWidget::FlatUiWidget(QWidget *parent) : QWidget(parent)
     pLayoutSlider->addWidget(m_pSlider2, 1, 1);
     pLayoutSlider->setAlignment(Qt::AlignHCenter);
     pLayoutSlider->setSpacing(16);
-    pLayoutSlider->setMargin(0);
+    pLayoutSlider->setContentsMargins(0, 0, 0, 0);
 
     // 滚动条
     m_pScrollBar = new QScrollBar;

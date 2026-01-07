@@ -54,8 +54,8 @@ void CustomLabScroll::timerEvent (QTimerEvent *e)
         QFont ft = font();
         ft.setPointSize(fontSize);
         QFontMetrics fm(ft);
-        int txtWidth = fm.width(text()) ;
-        int spaceWidth = fm.width(strSpace) ;
+        int txtWidth = fm.horizontalAdvance(text()) ;
+        int spaceWidth = fm.horizontalAdvance(strSpace) ;
 
         if((txtWidth + spaceWidth) < left)
             left = 0;
@@ -79,7 +79,7 @@ void CustomLabScroll::upateLabelRollingState()
     QFont ft = font();
     ft.setPointSize(fontSize) ;
     QFontMetrics fm(ft) ;
-    int nW = fm.width (text ()) ;
+    int nW = fm.horizontalAdvance (text ()) ;
     left = 0;
 
     // 开启文本框滚动

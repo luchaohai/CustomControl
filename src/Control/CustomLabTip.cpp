@@ -33,8 +33,14 @@ void CustomLabTip::setTextPopup(const QString &text, const int &size, const int 
 
     // 获取文本长度，同时设置标签宽度和界面宽度
     QFontMetrics fm(font);
-    int pixelsWide = fm.width(text);
-    this->setFixedWidth(pixelsWide+ 24);
+    int pixelsWide;
+    // 兼容Qt 5和Qt 6，Qt 6中width()方法被horizontalAdvance()替代
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    pixelsWide = fm.horizontalAdvance(text);
+#else
+    pixelsWide = fm.width(text);
+#endif
+    this->setFixedWidth(pixelsWide + 24);
     this->move((parentWidget()->width()-width())/2, y());
 
     // 设置延时时间

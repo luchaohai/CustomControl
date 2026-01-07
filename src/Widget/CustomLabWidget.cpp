@@ -33,7 +33,7 @@ CustomLabWidget::CustomLabWidget(QWidget *parent) : QWidget(parent)
     pLayoutIcon->addWidget(m_pLabIcon4);
     pLayoutIcon->addStretch();
     pLayoutIcon->setSpacing(0);
-    pLayoutIcon->setMargin(0);
+    pLayoutIcon->setContentsMargins(0, 0, 0, 0);
 
     /********** 省略文本 ***********/
     QString strText = "举头望明月，低头思故乡";
@@ -80,7 +80,7 @@ CustomLabWidget::CustomLabWidget(QWidget *parent) : QWidget(parent)
     pLayoutOmit->addWidget(m_pCustomLabScroll);
     pLayoutOmit->addStretch();
     pLayoutOmit->setSpacing(0);
-    pLayoutOmit->setMargin(0);
+    pLayoutOmit->setContentsMargins(0, 0, 0, 0);
 
     // gif标签
     m_pLabGif = new QLabel;
@@ -105,7 +105,7 @@ CustomLabWidget::CustomLabWidget(QWidget *parent) : QWidget(parent)
     pLayoutGif->addWidget(m_pCustomLabLoad);
     pLayoutGif->addStretch();
     pLayoutGif->setSpacing(0);
-    pLayoutGif->setMargin(0);
+    pLayoutGif->setContentsMargins(0, 0, 0, 0);
 
     // 富文本标签
     m_pLabRich = new QLabel;
@@ -130,7 +130,7 @@ CustomLabWidget::CustomLabWidget(QWidget *parent) : QWidget(parent)
     pLayoutHtml->addWidget(m_pLabUrl);
     pLayoutHtml->addStretch();
     pLayoutHtml->setSpacing(0);
-    pLayoutHtml->setMargin(0);
+    pLayoutHtml->setContentsMargins(0, 0, 0, 0);
 
     // 自定义定时隐藏提示标签
     m_pCustomLabTip = new CustomLabTip(this);
@@ -148,7 +148,7 @@ CustomLabWidget::CustomLabWidget(QWidget *parent) : QWidget(parent)
     pLayoutMain->addWidget(m_pGroupHtml, 0, Qt::AlignHCenter);
     pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 }
 
 void CustomLabWidget::mousePressEvent(QMouseEvent *event)

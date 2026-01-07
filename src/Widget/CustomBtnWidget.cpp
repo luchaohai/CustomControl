@@ -40,7 +40,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutFaltBtn->addWidget(m_pBtnFalt4);
     pLayoutFaltBtn->addStretch();
     pLayoutFaltBtn->setSpacing(0);
-    pLayoutFaltBtn->setMargin(0);
+    pLayoutFaltBtn->setContentsMargins(0, 0, 0, 0);
 
     // 开关按钮-内圆形
     pSwitchButton = new CustomBtnSw;
@@ -76,7 +76,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutSwitch->addWidget(pSwitchButtonOut);
     pLayoutSwitch->addStretch();
     pLayoutSwitch->setSpacing(0);
-    pLayoutSwitch->setMargin(0);
+    pLayoutSwitch->setContentsMargins(0, 0, 0, 0);
 
     // 图标按钮
     m_pBtnIcon1 = new CustomBtnIcon;
@@ -134,7 +134,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutIcon->addWidget(m_pBtnIcon4);
     pLayoutIcon->addStretch();
     pLayoutIcon->setSpacing(0);
-    pLayoutIcon->setMargin(0);
+    pLayoutIcon->setContentsMargins(0, 0, 0, 0);
 
     // 初始化下方按钮子界面
     m_pWidgetBtn = new QWidget;
@@ -179,14 +179,14 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pHLayoutBtn->addWidget(m_pBtnCamera);
     pHLayoutBtn->addStretch();
     pHLayoutBtn->setSpacing(0);
-    pHLayoutBtn->setMargin(0);
+    pHLayoutBtn->setContentsMargins(0, 0, 0, 0);
     // 图标在上方的按钮-分组框布局
     QHBoxLayout *pLayoutIconUp = new QHBoxLayout(m_pGroupIconUp);
     pLayoutIconUp->addStretch();
     pLayoutIconUp->addWidget(m_pWidgetBtn);
     pLayoutIconUp->addStretch();
     pLayoutIconUp->setSpacing(0);
-    pLayoutIconUp->setMargin(0);
+    pLayoutIconUp->setContentsMargins(0, 0, 0, 0);
 
     // 分屏按钮子界面
     m_pWidgetSplit = new QWidget;
@@ -212,14 +212,14 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutSplit->addWidget(m_pBtnNineGrid);
     pLayoutSplit->addStretch();
     pLayoutSplit->setSpacing(0);
-    pLayoutSplit->setMargin(0);
+    pLayoutSplit->setContentsMargins(0, 0, 0, 0);
     // 图标在上方的按钮-分组框布局
     QHBoxLayout *pLayoutSplitGroup = new QHBoxLayout(m_pGroupSplit);
     pLayoutSplitGroup->addStretch();
     pLayoutSplitGroup->addWidget(m_pWidgetSplit);
     pLayoutSplitGroup->addStretch();
     pLayoutSplitGroup->setSpacing(0);
-    pLayoutSplitGroup->setMargin(0);
+    pLayoutSplitGroup->setContentsMargins(0, 0, 0, 0);
     // 初始化分屏按钮
     initDefaultBnt();
 
@@ -258,7 +258,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutCombox->addWidget(m_pBtnMic);
     pLayoutCombox->addStretch();
     pLayoutCombox->setSpacing(0);
-    pLayoutCombox->setMargin(0);
+    pLayoutCombox->setContentsMargins(0, 0, 0, 0);
 
     // 边框按钮
     m_pCustomBtnBorder = new CustomBtnBorder;
@@ -279,7 +279,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutSpecial->addStretch();
     pLayoutSpecial->addStretch();
     pLayoutSpecial->setSpacing(0);
-    pLayoutSpecial->setMargin(0);
+    pLayoutSpecial->setContentsMargins(0, 0, 0, 0);
 
     // 创建滚动显示区域幕布
     m_pWidgetScroll = new QWidget();
@@ -298,7 +298,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     pLayoutBack->addSpacing(32);
     pLayoutBack->addStretch();
     pLayoutBack->setSpacing(48);
-    pLayoutBack->setMargin(0);
+    pLayoutBack->setContentsMargins(0, 0, 0, 0);
 
     // 创建滚动显示区域
     m_pScrollArea = new QScrollArea;
@@ -312,7 +312,7 @@ CustomBtnWidget::CustomBtnWidget(QWidget *parent) : QWidget(parent)
     QVBoxLayout *pLayoutMain = new QVBoxLayout(this);
     pLayoutMain->addWidget(m_pScrollArea); // 将滚动显示区域 添加到布局
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 
     // 语言
     connect(pBtnLanguage, &QPushButton::clicked, [=]{

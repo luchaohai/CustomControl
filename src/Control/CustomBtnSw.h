@@ -6,6 +6,7 @@
 #include <QEvent>
 #include <QTimer>
 #include <QDebug>
+#include <QPainterPath>
 
 /**
 * 1:可设置开关按钮的样式 圆角矩形/内圆形/外圆形/图片

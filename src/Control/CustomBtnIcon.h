@@ -6,6 +6,9 @@
 #include <QHBoxLayout>
 #include <QMouseEvent>
 #include <QApplication>
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QEnterEvent>
+#endif
 #include "src/Util/def.h"
 
 // 自定义图标按钮
@@ -23,7 +26,11 @@ public:
 
 protected:
     void showEvent(QShowEvent *e) override; // 显示事件
-    void enterEvent(QEvent *e) override; // 鼠标移入事件
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    void enterEvent(QEnterEvent *event) override;
+#else
+    void enterEvent(QEvent *event) override;
+#endif
     void leaveEvent(QEvent *e) override; // 鼠标移出事件
     void keyPressEvent(QKeyEvent *e) override; // 键盘事件
 };

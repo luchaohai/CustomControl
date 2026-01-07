@@ -1,5 +1,10 @@
 #include "CustomBtnSplit.h"
 
+// 兼容Qt 5和Qt 6，Qt 6中需要包含QEnterEvent头文件
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QEnterEvent>
+#endif
+
 CustomBtnSplit::CustomBtnSplit(QWidget *parent) : QWidget(parent)
 {
     // 初始化界面
@@ -25,7 +30,7 @@ CustomBtnSplit::CustomBtnSplit(QWidget *parent) : QWidget(parent)
     pLayoutMain->addWidget(m_pBtnDel, 0, Qt::AlignRight);
     pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0,0,0,0);
 
     // 删除按钮
     connect(m_pBtnDel, &QPushButton::clicked, [=]{
@@ -177,6 +182,20 @@ void CustomBtnSplit::paintEvent(QPaintEvent *event)
 }
 
 // 鼠标移入事件
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+void CustomBtnSplit::enterEvent(QEnterEvent *event)
+{
+    Q_UNUSED(event);
+
+    if(!m_isEnabled)
+        return;
+
+    m_colorPaintBoard = m_colorBlue;
+
+    // 更新绘图
+    this->update();
+}
+#else
 void CustomBtnSplit::enterEvent(QEvent *event)
 {
     Q_UNUSED(event);
@@ -189,6 +208,7 @@ void CustomBtnSplit::enterEvent(QEvent *event)
     // 更新绘图
     this->update();
 }
+#endif
 
 void CustomBtnSplit::leaveEvent(QEvent *event)
 {

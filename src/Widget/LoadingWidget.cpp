@@ -15,7 +15,7 @@ LoadingWidget::LoadingWidget(QWidget *parent) : QWidget(parent)
     pLayoutMain->addWidget(m_pLoadingLabel, 0, Qt::AlignCenter);
     pLayoutMain->addStretch();
     pLayoutMain->setSpacing(0);
-    pLayoutMain->setMargin(0);
+    pLayoutMain->setContentsMargins(0, 0, 0, 0);
 
     m_pAnimation = new QPropertyAnimation(this, "pixmap");
     m_pAnimation->setDuration(1000);

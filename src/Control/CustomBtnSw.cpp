@@ -124,7 +124,7 @@ void CustomBtnSw::drawSlider(QPainter *painter)
         painter->setBrush(sliderColorOff);
     } else {
         painter->setBrush(sliderColorOn);
-    }
+    };
     if (buttonStyle == ButtonStyle_Rect) {
         int sliderWidth = width() / 2 - space * 2;
         int sliderHeight = height() - space * 2;

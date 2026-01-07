@@ -20,6 +20,24 @@ void CustomBtnIcon::showEvent(QShowEvent *e)
 }
 
 // 鼠标移入事件
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+void CustomBtnIcon::enterEvent(QEnterEvent *e)
+{
+    Q_UNUSED(e);
+
+    if(!this->isEnabled()) {
+        this->setIcon(QIcon(m_iconDisable));
+        return;
+    }
+
+    if(!m_isBaseBtn) {
+        if(!this->isChecked()) // 未选中了，才有悬浮效果
+            this->setIcon(QIcon(m_iconHover));
+    }
+
+    this->setCursor(QCursor(QPixmap(CURSOR_HAND)));
+}
+#else
 void CustomBtnIcon::enterEvent(QEvent *e)
 {
     Q_UNUSED(e);
@@ -36,6 +54,7 @@ void CustomBtnIcon::enterEvent(QEvent *e)
 
     this->setCursor(QCursor(QPixmap(CURSOR_HAND)));
 }
+#endif
 // 鼠标移出事件
 void CustomBtnIcon::leaveEvent(QEvent *e)
 {
